@@ -1,0 +1,60 @@
+{
+  "contract": "RefApp",
+  "solc": "0.8.24",
+  "optimizer": 200,
+  "evmVersion": "paris",
+  "abi": [
+    {
+      "type": "function",
+      "name": "submit",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "total",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "Submitted",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    }
+  ],
+  "bytecode": "0x608060405234801561001057600080fd5b506101d8806100206000396000f3fe608060405234801561001057600080fd5b50600436106100365760003560e01c8063d2514e841461003b578063ea99c2a61461006d575b600080fd5b61005b610049366004610132565b60006020819052908152604090205481565b60405190815260200160405180910390f35b61008061007b366004610162565b610082565b005b600081116100d65760405162461bcd60e51b815260206004820152601760248201527f616d6f756e74206d75737420626520706f736974697665000000000000000000604482015260640160405180910390fd5b33600090815260208190526040812080548392906100f590849061017b565b909155505060405181815233907f1439dff93e9e1f47823f730d1ac6d0e67fd98a81c2dc5e02d6b0f7d9af4edc8a9060200160405180910390a250565b60006020828403121561014457600080fd5b81356001600160a01b038116811461015b57600080fd5b9392505050565b60006020828403121561017457600080fd5b5035919050565b8082018082111561019c57634e487b7160e01b600052601160045260246000fd5b9291505056fea264697066735822122020d2d681a7f5c31864b2897173f4fa0d1ae3c81169dc1e194a7c58a32e23602e64736f6c63430008180033"
+}

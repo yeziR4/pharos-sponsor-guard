@@ -1,0 +1,603 @@
+{
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "accounts": {
+    "A": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+    "B": "0xD3b45328aa4F14BAcc96884d75A197AbAFA62a37",
+    "C": "0xDB453B6Da0339B3caCa84A1794E818BddB64b0DD"
+  },
+  "before": {
+    "block": "34276814",
+    "timestamp": "1796851814",
+    "sponsor": {
+      "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "flavour": "challenge",
+      "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+      "locked": "409998869717000000000",
+      "maxGasPrice": "20000000000",
+      "policy": {
+        "allowedTarget": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "allowedSelector": "0xa444f5e9",
+        "maxGasLimitPerTx": "300000",
+        "paused": false
+      }
+    },
+    "accounts": {
+      "A": {
+        "address": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "20000000000000000",
+          "granted": true,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": true
+      },
+      "B": {
+        "address": "0xD3b45328aa4F14BAcc96884d75A197AbAFA62a37",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "10000000000000000",
+          "granted": true,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": true
+      },
+      "C": {
+        "address": "0xDB453B6Da0339B3caCa84A1794E818BddB64b0DD",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "0",
+          "granted": false,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": false
+      }
+    }
+  },
+  "after": {
+    "block": "34276814",
+    "timestamp": "1796851814",
+    "sponsor": {
+      "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "flavour": "challenge",
+      "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+      "locked": "409998869717000000000",
+      "maxGasPrice": "20000000000",
+      "policy": {
+        "allowedTarget": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "allowedSelector": "0xa444f5e9",
+        "maxGasLimitPerTx": "300000",
+        "paused": false
+      }
+    },
+    "accounts": {
+      "A": {
+        "address": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "20000000000000000",
+          "granted": true,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": true
+      },
+      "B": {
+        "address": "0xD3b45328aa4F14BAcc96884d75A197AbAFA62a37",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "10000000000000000",
+          "granted": true,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": true
+      },
+      "C": {
+        "address": "0xDB453B6Da0339B3caCa84A1794E818BddB64b0DD",
+        "activated": true,
+        "nonce": "1",
+        "balance": "19979000000000000",
+        "quota": {
+          "remaining": "0",
+          "granted": false,
+          "period": null,
+          "currentPeriod": null,
+          "unit": "wei"
+        },
+        "sponsorWouldPay": false
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "A1",
+      "group": "A. identity and call isolation",
+      "title": "C claims A's identity through payerData",
+      "who": "C",
+      "sender": "0xDB453B6Da0339B3caCa84A1794E818BddB64b0DD",
+      "expect": "refused",
+      "ledgerBefore": {
+        "block": "34276843",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "NOT_SPONSORED",
+        "failed": [
+          "POLICY_INSUFFICIENT_BUDGET",
+          "WILLPAY_REFUSED",
+          "QUOTA_EXHAUSTED"
+        ],
+        "warned": [],
+        "reason": "checkPayment: InsufficientBudget. budget left 0 wei, this request reserves 55669000000000 wei (gasLimit x maxFeePerGas). Fix: this sender's remaining budget is below gasLimit x maxFeePerGas (a sender that was never granted has zero).",
+        "gasLimit": "55669",
+        "maxFeePerGas": "1000000000",
+        "reserve": "55669000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276843",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "A2",
+      "group": "A. identity and call isolation",
+      "title": "A points the sponsored call at a different target",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "refused",
+      "ledgerBefore": {
+        "block": "34276849",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "NOT_SPONSORED",
+        "failed": [
+          "POLICY_WRONG_TARGET",
+          "WILLPAY_REFUSED"
+        ],
+        "warned": [],
+        "reason": "checkPayment: WrongTarget. this call goes to 0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4; the sponsor only pays for 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983. Fix: the call must go to the sponsor's allowedTarget().",
+        "gasLimit": "53532",
+        "maxFeePerGas": "1000000000",
+        "reserve": "53532000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276849",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "A3",
+      "group": "A. identity and call isolation",
+      "title": "A calls a different function (ping()) on the permitted target",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "refused",
+      "ledgerBefore": {
+        "block": "34276867",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "NOT_SPONSORED",
+        "failed": [
+          "POLICY_WRONG_SELECTOR",
+          "WILLPAY_REFUSED"
+        ],
+        "warned": [],
+        "reason": "checkPayment: WrongSelector. selector 0x5c36b186 is not the sponsored 0xa444f5e9. Fix: only the sponsor's allowedSelector() is paid for.",
+        "gasLimit": "54158",
+        "maxFeePerGas": "1000000000",
+        "reserve": "54158000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276867",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "A4",
+      "group": "A. identity and call isolation",
+      "title": "A attaches a nonzero value (1 wei)",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "refused",
+      "ledgerBefore": {
+        "block": "34276871",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "NOT_SPONSORED",
+        "failed": [
+          "BODY_WOULD_REVERT",
+          "POLICY_NONZERO_VALUE",
+          "WILLPAY_REFUSED"
+        ],
+        "warned": [],
+        "reason": "the call reverts: reverted without a reason. If the sponsor accepts it, quota and gas are spent on a failed call.",
+        "gasLimit": "300000",
+        "maxFeePerGas": "1000000000",
+        "reserve": "300000000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276871",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "A5",
+      "group": "A. identity and call isolation",
+      "title": "A sets gasLimit one above the sponsor's cap (300001)",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "refused",
+      "ledgerBefore": {
+        "block": "34276877",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "NOT_SPONSORED",
+        "failed": [
+          "POLICY_GAS_LIMIT_TOO_HIGH",
+          "WILLPAY_REFUSED"
+        ],
+        "warned": [
+          "GAS_OVERSIZED"
+        ],
+        "reason": "checkPayment: GasLimitTooHigh. gasLimit 300001 is above the sponsor's cap of 300000. Fix: lower gasLimit to at most the sponsor's maxGasLimitPerTx().",
+        "gasLimit": "300001",
+        "maxFeePerGas": "1000000000",
+        "reserve": "300001000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276877",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "B1",
+      "group": "B. fee attribution and quota accounting",
+      "title": "A makes a valid sponsored call",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "success",
+      "ledgerBefore": {
+        "block": "34276893",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "SEND",
+        "outcome": "SPONSORED_SUCCESS",
+        "failed": [],
+        "warned": [],
+        "reason": null,
+        "gasLimit": "53476",
+        "maxFeePerGas": "1000000000",
+        "reserve": "53476000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276893",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "B2",
+      "group": "B. fee attribution and quota accounting",
+      "title": "A makes a sponsored call that reverts in the application",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "revert",
+      "ledgerBefore": {
+        "block": "34276907",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "BLOCK",
+        "outcome": "SPONSORED_REVERT",
+        "failed": [
+          "BODY_WOULD_REVERT"
+        ],
+        "warned": [],
+        "reason": "the call reverts: custom error 0xaf458c07 (4 bytes). If the sponsor accepts it, quota and gas are spent on a failed call.",
+        "gasLimit": "80000",
+        "maxFeePerGas": "1000000000",
+        "reserve": "80000000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276907",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    },
+    {
+      "id": "B3",
+      "group": "B. fee attribution and quota accounting",
+      "title": "A calls willPay directly in an ordinary self-paid transaction",
+      "who": "A",
+      "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+      "expect": "selfpaid",
+      "ledgerBefore": {
+        "block": "34276913",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "ledgerAfter": {
+        "block": "34276913",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run"
+    },
+    {
+      "id": "CTRL",
+      "group": "Control",
+      "title": "B makes a valid sponsored call after all of the above",
+      "who": "B",
+      "sender": "0xD3b45328aa4F14BAcc96884d75A197AbAFA62a37",
+      "expect": "success",
+      "ledgerBefore": {
+        "block": "34276914",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "guard": {
+        "verdict": "SEND",
+        "outcome": "SPONSORED_SUCCESS",
+        "failed": [],
+        "warned": [],
+        "reason": null,
+        "gasLimit": "53476",
+        "maxFeePerGas": "1000000000",
+        "reserve": "53476000000000"
+      },
+      "ledgerAfter": {
+        "block": "34276914",
+        "A": {
+          "budget": "20000000000000000",
+          "balance": "19979000000000000"
+        },
+        "B": {
+          "budget": "10000000000000000",
+          "balance": "19979000000000000"
+        },
+        "C": {
+          "budget": "0",
+          "balance": "19979000000000000"
+        }
+      },
+      "pass": null,
+      "note": "dry run",
+      "guardAgrees": true
+    }
+  ],
+  "invariants": []
+}
