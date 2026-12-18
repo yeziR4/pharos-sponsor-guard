@@ -1,0 +1,29 @@
+{
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+  "nodeGasPrice": "10000000000",
+  "rows": [
+    {
+      "id": "default",
+      "label": "gasLimit 150000, maxFeePerGas = eth_gasPrice (10000000000 wei)",
+      "verdict": "SEND",
+      "warned": [
+        "FEE_OVERPRICED",
+        "GAS_OVERSIZED"
+      ],
+      "gasLimit": "150000",
+      "maxFeePerGas": "10000000000",
+      "reserve": "1500000000000000"
+    },
+    {
+      "id": "guarded",
+      "label": "sized by the guard",
+      "verdict": "SEND",
+      "warned": [],
+      "gasLimit": "53476",
+      "maxFeePerGas": "1000000000",
+      "reserve": "53476000000000"
+    }
+  ]
+}

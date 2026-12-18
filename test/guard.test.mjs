@@ -108,7 +108,8 @@ test("quota is checked independently of the willPay simulation", async () => {
 });
 
 test("willPay is simulated at the real gas price, not at zero", async () => {
-  // A sponsor that prices quota with tx.gasprice: free at price 0, refused at 1 gwei.
+  // A sponsor that prices its reservation from the block's base fee: an unpriced eth_call sees
+  // basefee 0 and everything looks free; at 1 gwei the same request is refused.
   const priced = (ctx, gasPrice) => ctx.gasLimit * gasPrice <= 10n ** 13n;
   const r = await preflight(chain({ willPay: priced, quotaRemaining: 10n ** 18n }), req({ gasLimit: 100000n }));
   assert.deepEqual(codes(r), ["WILLPAY_REFUSED"]);

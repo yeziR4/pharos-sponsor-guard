@@ -28,8 +28,15 @@ transaction on the ChallengeSponsor,
 | gas actually settled from the vault (`34266 × 1 gwei`) | 34 266 000 000 000 | 0.000034266 |
 
 A 0.01 PHRS budget is gone after **6** such calls. The guard sizes the same call at 53 476 gas and
-1 gwei, reserving 0.000053476 PHRS: **28 times less**, or 187 calls from the same budget.
-Reproduce both figures without a key:
+1 gwei, reserving 0.000053476 PHRS: **28 times less**, or 186 calls from the same budget.
+
+We then sent both signings ourselves from account A, one after the other, to measure it on one
+account ([evidence/sizing.md](evidence/sizing.md)): the default one,
+[`0xa469…f848`](https://atlantic.pharosscan.xyz/tx/0xa4691aa30390814c0f303cf215d16a73190c4baa5362e8e27e45941800caf848), took 0.0015 PHRS of A's budget and the guarded one,
+[`0xf8f6…1687`](https://atlantic.pharosscan.xyz/tx/0xf8f6340b2e55e0a9b4159c871c3e3ed55b501cc6f4caa51b735574e264621687), took 0.000053476 PHRS. Both used 34 266 gas and the vault settled
+the same 0.000034266 PHRS for each.
+
+Reproduce the pilot figures without a key:
 
 ```bash
 node bin/psg.mjs attribute 0x8e1b1529680fcb8f2fc53b061b738838a7b877c216e7aa8ddc1f6de70a116123
@@ -48,6 +55,7 @@ logs and budget readings, and vault settlement.
 git clone https://github.com/yeziR4/pharos-sponsor-guard.git && cd pharos-sponsor-guard
 npm install
 npm test          # 32 tests, offline
+npm run reproduce -- --quick   # re-check the submitted on-chain evidence from public data, no key (about a minute)
 ```
 
 Node 20 or newer. Everything is read-only except `psg send` and
@@ -307,6 +315,24 @@ node bin/psg.mjs attribute --md \
 | A | 5 | 147923000000000 | 60000000000000 |
 | sponsor | 3 | 102765000000000 | 186952000000000 |
 
+### Sizing comparison
+
+The same `run(1)` call sent twice from account A on 2026-12-18 (blocks 34948441 and 34948499),
+signed the common way and then as the guard sizes it. Budget readings are the sponsor's
+`remainingBudgetWei(A)` at the block before and at the block of each transaction.
+
+| signing | gasLimit | maxFeePerGas (wei) | budget reserved (wei) | budget reserved (PHRS) | gas used | fee settled from the vault (wei) | reserved / settled | tx |
+|---|---|---|---|---|---|---|---|---|
+| default: gasLimit 150000, maxFeePerGas = eth_gasPrice (10000000000 wei) | 150000 | 10000000000 | 1500000000000000 | 0.0015 | 34266 | 34266000000000 | 43.8x | [`0xa4691aa3…`](https://atlantic.pharosscan.xyz/tx/0xa4691aa30390814c0f303cf215d16a73190c4baa5362e8e27e45941800caf848) |
+| guarded: sized by the guard | 53476 | 1000000000 | 53476000000000 | 0.000053476 | 34266 | 34266000000000 | 1.6x | [`0xf8f6340b…`](https://atlantic.pharosscan.xyz/tx/0xf8f6340b2e55e0a9b4159c871c3e3ed55b501cc6f4caa51b735574e264621687) |
+
+A's budget went 0.019806524 → 0.018306524 → 0.018253048 PHRS. The two calls did the same work,
+used the same gas and cost the sponsor's vault the same fee. The only difference is how much of
+the sender's budget `willPay` reserved: **28.04 times more** for the default signing. The record
+is [evidence/sizing.md](evidence/sizing.md) and [evidence/sizing.json](evidence/sizing.json);
+rebuild it from the chain with
+`node scripts/compare-sizing.mjs --hashes 0xa4691aa30390814c0f303cf215d16a73190c4baa5362e8e27e45941800caf848,0xf8f6340b2e55e0a9b4159c871c3e3ed55b501cc6f4caa51b735574e264621687`.
+
 ### Fee-attribution write-up
 
 **How a payer is decided.** The sender's native balance is read at the block before and the block
@@ -394,12 +420,19 @@ and against Atlantic on 2026-12-07 and 2026-12-09.
 - Receipts on Atlantic carry a non-standard `payer` field. The specification says the receipt has
   no sponsorship fields, so the tool reads the payer from the transaction body and treats the
   receipt field as a cross-check only.
-- A plain `eth_call` to `willPay` runs at gas price 0. The FaucetSponsor prices its quota with
-  `tx.gasprice`, so at price 0 it answers `true` to everything, including a request for ten times
-  the sender's remaining quota. Simulated at the real price (`gasPrice` set, sender balance
-  overridden for the call) the same request is refused: with 0.0099 PHRS of quota left, 9 000 000
-  gas at 1 gwei is accepted and 11 000 000 is not. The guard always simulates at the real price,
-  and warns (`WILLPAY_UNPRICED`) when an endpoint cannot.
+- Sponsors do not all price a reservation the same way. The ChallengeSponsor reserves
+  `gasLimit × maxFeePerGas` and reads nothing from the block. The FaucetSponsor reserves
+  `gasLimit × min(maxFeePerGas, block.basefee + priority fee)`, the effective price, so signing a
+  10 gwei cap does not cost a faucet user ten times the allowance. The guard's quota check uses
+  the matching formula for each.
+- A plain `eth_call` carries no gas price, and the node then runs it with `block.basefee = 0`.
+  A sponsor that prices from the base fee, as the FaucetSponsor does, sees every request as free
+  and answers `true` to all of them, including a request for more than the sender's remaining
+  allowance. Simulated with a gas price (`gasPrice` set, sender balance overridden for the call)
+  the same request is refused: with 0.0099 PHRS of allowance left, 9 000 000 gas at 1 gwei is
+  accepted and 11 000 000 is not. The guard always simulates at the price the transaction will run
+  at, and warns (`WILLPAY_UNPRICED`) when an endpoint cannot. (The mechanism was confirmed by the
+  organisers in the starter kit's issue #4.)
 - Per-sender quota is readable on the FaucetSponsor (`allowanceOf`, resets daily) and the
   ChallengeSponsor (`remainingBudgetWei`, fixed). The TargetedSponsor has no per-sender quota; for
   it and for unknown sponsors the guard relies on the `willPay` simulation.

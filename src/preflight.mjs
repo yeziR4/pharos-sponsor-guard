@@ -237,7 +237,7 @@ export async function preflight(rpcLike, request, options = {}) {
   // 8b. Ask the sponsor, with the final gas limit, exactly as the node will.
   if (payer.isContract) {
     const answer = await simulateWillPay(tx);
-    if (answer.accepted && !answer.priced) add("payer.authorization", "warn", "WILLPAY_UNPRICED", "willPay returned true, but this endpoint only simulates at gas price 0; a sponsor that prices quota with tx.gasprice says yes to everything at that price");
+    if (answer.accepted && !answer.priced) add("payer.authorization", "warn", "WILLPAY_UNPRICED", "willPay returned true, but this endpoint only simulates without a gas price, where block.basefee reads 0; a sponsor that prices its reservation from the base fee says yes to everything there");
     else if (answer.accepted) add("payer.authorization", "pass", "OK", `willPay returned true for this exact context at ${runPrice} wei per gas`);
     else if (answer.reverted) add("payer.authorization", "fail", "WILLPAY_REVERTED", `willPay reverted: ${answer.reverted}`);
     else add("payer.authorization", "fail", "WILLPAY_REFUSED", `willPay did not return true (returned ${answer.returned}); the sponsor will not pay for this request`);
@@ -245,7 +245,9 @@ export async function preflight(rpcLike, request, options = {}) {
 
   // 9. Quota, where the sponsor publishes it. A second opinion that does not depend on the
   //    endpoint being able to simulate willPay at the real gas price.
-  const reserve = tx.gasLimit * tx.maxFeePerGas;
+  // What the sponsor reserves differs by sponsor: the FaucetSponsor prices at the effective gas
+  // price (base fee + priority fee, capped by maxFeePerGas), the others at maxFeePerGas.
+  const reserve = tx.gasLimit * (payer.flavour === "faucet" ? runPrice : tx.maxFeePerGas);
   const quota = await quotaOf(rpc, payer, sender, block);
   const gasKnown = !autoGas || recommended !== null; // an unsized placeholder limit says nothing about quota
   if (quota && gasKnown) {

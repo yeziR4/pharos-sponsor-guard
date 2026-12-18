@@ -4,8 +4,9 @@
 //
 // Two different numbers move when a sponsored transaction lands, and they are easy to confuse:
 //   settlement  = gasUsed x effectiveGasPrice, debited from the payer's vault at block level
-//   quota       = whatever the sponsor contract deducts inside willPay (FaucetSponsor deducts
-//                 gasLimit x maxFeePerGas, i.e. the worst case, before the body runs)
+//   quota       = whatever the sponsor contract reserves inside willPay, before the body runs:
+//                 gasLimit x maxFeePerGas on the ChallengeSponsor, gasLimit x effective price on
+//                 the FaucetSponsor. Either way it is the gas limit that is charged, not gas used.
 
 import { getAddress } from "ethers";
 import { ATLANTIC, WILL_PAY_SELECTOR } from "./constants.mjs";

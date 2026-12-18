@@ -1,0 +1,148 @@
+{
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+  "nodeGasPrice": "10000000000",
+  "rows": [
+    {
+      "id": "default",
+      "label": "gasLimit 150000, maxFeePerGas = eth_gasPrice (10000000000 wei)",
+      "verdict": "SEND",
+      "warned": [],
+      "gasLimit": "150000",
+      "maxFeePerGas": "10000000000",
+      "reserve": "1500000000000000",
+      "hash": "0xa4691aa30390814c0f303cf215d16a73190c4baa5362e8e27e45941800caf848",
+      "attribution": {
+        "hash": "0xa4691aa30390814c0f303cf215d16a73190c4baa5362e8e27e45941800caf848",
+        "kind": "SPONSORED_SUCCESS",
+        "paidBy": "PAYER",
+        "block": "34948441",
+        "index": "0",
+        "type": "0x53",
+        "status": "success",
+        "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "receiptPayer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "gasLimit": "150000",
+        "gasUsed": "34266",
+        "effectiveGasPrice": "1000000000",
+        "maxFeePerGas": "10000000000",
+        "fee": "34266000000000",
+        "value": "0",
+        "senderBalance": {
+          "before": "19831077000000000",
+          "after": "19831077000000000",
+          "delta": "0"
+        },
+        "senderConfounded": false,
+        "settlement": {
+          "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+          "lockedBefore": "409988147958000000000",
+          "lockedAfter": "409988113692000000000",
+          "debited": "34266000000000",
+          "owedByPayerInBlock": "34266000000000",
+          "sponsoredTxsInBlock": 1,
+          "registryWritesInBlock": 0,
+          "reconciled": true
+        },
+        "quota": {
+          "charged": "1500000000000000",
+          "remaining": "18306524000000000",
+          "reservedAtLimit": "1500000000000000",
+          "budget": {
+            "before": "19806524000000000",
+            "after": "18306524000000000",
+            "spent": "1500000000000000",
+            "blocks": [
+              "34948440",
+              "34948441"
+            ],
+            "flavour": "challenge"
+          }
+        },
+        "sponsorApproved": true,
+        "authorizationLogs": [
+          {
+            "kind": "quota-reserved",
+            "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+            "nonce": "8",
+            "quotaCharged": "1500000000000000",
+            "quotaRemaining": "18306524000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guarded",
+      "label": "sized by the guard",
+      "verdict": "SEND",
+      "warned": [],
+      "gasLimit": "53476",
+      "maxFeePerGas": "1000000000",
+      "reserve": "53476000000000",
+      "hash": "0xf8f6340b2e55e0a9b4159c871c3e3ed55b501cc6f4caa51b735574e264621687",
+      "attribution": {
+        "hash": "0xf8f6340b2e55e0a9b4159c871c3e3ed55b501cc6f4caa51b735574e264621687",
+        "kind": "SPONSORED_SUCCESS",
+        "paidBy": "PAYER",
+        "block": "34948499",
+        "index": "0",
+        "type": "0x53",
+        "status": "success",
+        "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "receiptPayer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "gasLimit": "53476",
+        "gasUsed": "34266",
+        "effectiveGasPrice": "1000000000",
+        "maxFeePerGas": "1000000000",
+        "fee": "34266000000000",
+        "value": "0",
+        "senderBalance": {
+          "before": "19831077000000000",
+          "after": "19831077000000000",
+          "delta": "0"
+        },
+        "senderConfounded": false,
+        "settlement": {
+          "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+          "lockedBefore": "409988113692000000000",
+          "lockedAfter": "409988079426000000000",
+          "debited": "34266000000000",
+          "owedByPayerInBlock": "34266000000000",
+          "sponsoredTxsInBlock": 1,
+          "registryWritesInBlock": 0,
+          "reconciled": true
+        },
+        "quota": {
+          "charged": "53476000000000",
+          "remaining": "18253048000000000",
+          "reservedAtLimit": "53476000000000",
+          "budget": {
+            "before": "18306524000000000",
+            "after": "18253048000000000",
+            "spent": "53476000000000",
+            "blocks": [
+              "34948498",
+              "34948499"
+            ],
+            "flavour": "challenge"
+          }
+        },
+        "sponsorApproved": true,
+        "authorizationLogs": [
+          {
+            "kind": "quota-reserved",
+            "sender": "0x2E9642dcA1302ACfAaF9f124382E9Ac67605AdF4",
+            "nonce": "9",
+            "quotaCharged": "53476000000000",
+            "quotaRemaining": "18253048000000000"
+          }
+        ]
+      }
+    }
+  ]
+}

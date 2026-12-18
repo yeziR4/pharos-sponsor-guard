@@ -5,13 +5,26 @@
   "type": "module",
   "license": "MIT",
   "main": "src/index.mjs",
-  "exports": { ".": "./src/index.mjs" },
-  "bin": { "psg": "bin/psg.mjs" },
-  "engines": { "node": ">=20" },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "psg": "bin/psg.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
     "test:live": "node --test --test-name-pattern=live",
-    "verify": "node scripts/verify-boundaries.mjs"
+    "verify": "node scripts/verify-boundaries.mjs",
+    "reproduce": "node scripts/reproduce.mjs"
   },
-  "dependencies": { "ethers": "^6.13.0" }
+  "dependencies": {
+    "ethers": "^6.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeziR4/pharos-sponsor-guard.git"
+  }
 }

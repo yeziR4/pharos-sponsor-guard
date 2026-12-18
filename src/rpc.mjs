@@ -82,14 +82,15 @@ const TRUE_WORD = "0x" + "0".repeat(63) + "1";
 const SIMULATION_BALANCE = "0x56bc75e2d63100000"; // 100 PHRS, only inside the simulation
 
 /**
- * Ask a contract payer whether it would pay, the way the node asks: caller = sender, and
- * tx.gasprice = the price the transaction will actually run at.
+ * Ask a contract payer whether it would pay, the way the node asks: caller = sender, at the
+ * price the transaction will actually run at.
  *
- * The price matters. A plain eth_call runs at gas price 0, and a sponsor that prices its quota
- * with tx.gasprice (Atlantic's FaucetSponsor does) then sees every request as free and answers
- * yes to all of them. Simulating at the real price needs the sender to afford the gas inside
+ * The price matters. An eth_call without a gas price runs with block.basefee = 0, and a sponsor
+ * that prices its reservation from the base fee (Atlantic's FaucetSponsor reserves
+ * gasLimit x min(maxFeePerGas, basefee + priority fee)) then sees every request as free and
+ * answers yes to all of them. Simulating with a price needs the sender to afford the gas inside
  * the simulation, so the sender's balance is overridden for this one call. If the endpoint
- * does not support state overrides the call falls back to gas price 0 and says so.
+ * does not support state overrides the call falls back to the unpriced form and says so.
  *
  * @returns { accepted, priced, returned?, reverted? }
  */
